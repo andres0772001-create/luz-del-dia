@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --luz-ivory: #faf7f0;
+  --luz-parchment: #f3ede0;
+  --luz-surface: #ffffff;
+  --luz-border: #e5dcc8;
+  --luz-ink: #1b2434;
+  --luz-muted: #525d70;
+  --luz-marian: #1b3b6f;
+  --luz-marian-hover: #142d56;
+  --luz-gold: #b68934;
+  --luz-gold-soft: rgba(182, 137, 52, 0.14);
+}
+
+.dark {
+  --luz-ivory: #0c1422;
+  --luz-parchment: #131e31;
+  --luz-surface: #172338;
+  --luz-border: #263654;
+  --luz-ink: #f5f1e8;
+  --luz-muted: #b8c2d4;
+  --luz-marian: #7aa2e3;
+  --luz-marian-hover: #92b5ec;
+  --luz-gold: #dfb65c;
+  --luz-gold-soft: rgba(223, 182, 92, 0.16);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--luz-ivory);
+  color: var(--luz-ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--luz-ivory);
+  color: var(--luz-ink);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.font-scale-normal {
+  --reader-body-size: 1.0625rem;
+  --reader-verse-size: 1.125rem;
+}
+
+.font-scale-large {
+  --reader-body-size: 1.1875rem;
+  --reader-verse-size: 1.28rem;
+}
+
+.font-scale-xlarge {
+  --reader-body-size: 1.35rem;
+  --reader-verse-size: 1.48rem;
+}
+
+.reader-prose {
+  font-size: var(--reader-body-size, 1.1875rem);
+  line-height: 1.72;
+}
+
+.reader-verse {
+  font-size: var(--reader-verse-size, 1.28rem);
+  line-height: 1.78;
+}
+
+.halo-glow {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    rgba(218, 175, 84, 0.16) 0%,
+    rgba(27, 59, 111, 0.05) 50%,
+    transparent 85%
+  );
+}
+
+.dark .halo-glow {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    rgba(223, 182, 92, 0.14) 0%,
+    rgba(122, 162, 227, 0.08) 50%,
+    transparent 85%
+  );
+}
+
+.stained-arch-frame {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 1.5rem;
+  border-bottom-right-radius: 1.5rem;
+}
+
+@keyframes gentle-halo {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-halo-subtle {
+  animation: gentle-halo 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-halo-subtle {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

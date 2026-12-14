@@ -1,0 +1,6 @@
+{
+  "name": "Luz de Cada Día",
+  "description": "Aplicación católica en español para meditar el versículo del día, escuchar el capítulo diario narrado y profundizar en las Escrituras con juegos bíblicos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
